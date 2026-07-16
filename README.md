@@ -15,7 +15,6 @@ https://github.com/imochizukirecruit-crypto/yarukoto
 
 ### 必要環境
 - Google Chrome
-- VS Code（Live Server拡張機能）
 - バックエンド（yarukoto）が起動済みであること
 
 ### 起動手順
@@ -25,7 +24,7 @@ https://github.com/imochizukirecruit-crypto/yarukoto
 git clone https://github.com/imochizukirecruit-crypto/yarukoto-front.git
 cd yarukoto-front
 
-# 2. login.htmlをブラウザで開く
+# 2. login.htmlをChromeで開く
 # Chromeのアドレスバーに以下を入力
 # C:\Users\（ユーザー名）\yarukoto-front\login.html
 ```
@@ -35,6 +34,26 @@ cd yarukoto-front
 |---|---|
 | ログインID | admin |
 | パスワード | password123 |
+
+## アプリケーションのデモ
+
+### ログイン画面
+![ログイン画面](docs/login.png)
+
+### トップページ
+![トップページ](docs/top.png)
+
+### タスク一覧画面
+![タスク一覧画面](docs/tasks.png)
+
+### タスク詳細画面
+![タスク詳細画面](docs/task-detail.png)
+
+### タスク登録画面
+![タスク登録画面](docs/task-new.png)
+
+### タスク編集画面
+![タスク編集画面](docs/task-edit.png)
 
 ## 画面一覧
 
