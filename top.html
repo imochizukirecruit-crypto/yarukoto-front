@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>トップページ - YaruKoto</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>YaruKoto</h1>
+    <a href="#" onclick="logout()">ログアウト</a>
+  </header>
+
+  <div class="container">
+    <h2>メニュー</h2>
+
+    <div class="actions">
+      <a href="tasks.html" class="btn btn-primary">タスク一覧へ</a>
+      <a href="task-new.html" class="btn btn-primary">タスク登録へ</a>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    checkAuth();
+
+    function logout() {
+      sessionStorage.removeItem('isLoggedIn');
+      sessionStorage.removeItem('loginId');
+      window.location.href = 'login.html';
+    }
+  </script>
+
+</body>
+</html>

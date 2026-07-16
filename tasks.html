@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>タスク一覧 - YaruKoto</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>YaruKoto</h1>
+    <a href="#" onclick="logout()">ログアウト</a>
+  </header>
+
+  <div class="container">
+    <h2>タスク一覧</h2>
+
+    <div class="actions">
+      <a href="top.html" class="btn btn-secondary">トップへ戻る</a>
+      <a href="task-new.html" class="btn btn-primary">新規登録</a>
+    </div>
+
+    <br>
+
+    <p id="errorMessage" class="error-message"></p>
+
+    <table id="taskTable">
+      <thead>
+        <tr>
+          <th>タスク名</th>
+          <th>期限</th>
+          <th>優先度</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="taskList"></tbody>
+    </table>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    checkAuth();
+
+    async function loadTasks() {
+      try {
+        const tasks = await getTasks();
+        const taskList = document.getElementById('taskList');
+        taskList.innerHTML = '';
+
+        tasks.forEach(task => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td><a href="task-detail.html?id=${task.taskId}">${task.title}</a></td>
+            <td>${task.dueDate}</td>
+            <td>${task.priority ?? '-'}</td>
+            <td>
+              <button class="btn btn-danger" onclick="deleteTask(${task.taskId})">削除</button>
+            </td>
+          `;
+          taskList.appendChild(row);
+        });
+      } catch (e) {
+        document.getElementById('errorMessage').textContent = 'タスクの取得に失敗しました';
+      }
+    }
+
+    async function deleteTask(id) {
+      if (!confirm('このタスクを削除しますか？')) return;
+      try {
+        await deleteTaskById(id);
+        loadTasks();
+      } catch (e) {
+        document.getElementById('errorMessage').textContent = '削除に失敗しました';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('isLoggedIn');
+      sessionStorage.removeItem('loginId');
+      window.location.href = 'login.html';
+    }
+
+    loadTasks();
+  </script>
+
+</body>
+</html>

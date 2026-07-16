@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>タスク編集 - YaruKoto</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>YaruKoto</h1>
+    <a href="#" onclick="logout()">ログアウト</a>
+  </header>
+
+  <div class="container">
+    <h2>タスク編集</h2>
+
+    <p id="errorMessage" class="error-message"></p>
+    <p id="successMessage" class="success-message"></p>
+
+    <div class="form-group">
+      <label for="title">タスク名 <span style="color:red">*</span></label>
+      <input type="text" id="title" placeholder="タスク名を入力">
+    </div>
+
+    <div class="form-group">
+      <label for="dueDate">期限 <span style="color:red">*</span></label>
+      <input type="date" id="dueDate">
+    </div>
+
+    <div class="form-group">
+      <label for="priority">優先度</label>
+      <select id="priority">
+        <option value="">未設定</option>
+        <option value="高">高</option>
+        <option value="中">中</option>
+        <option value="低">低</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <a id="backBtn" href="task-detail.html" class="btn btn-secondary">詳細へ戻る</a>
+      <button class="btn btn-primary" onclick="updateTask()">更新</button>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    checkAuth();
+
+    const params = new URLSearchParams(window.location.search);
+    const taskId = params.get('id');
+
+    async function loadTask() {
+      try {
+        const task = await getTaskById(taskId);
+        document.getElementById('title').value = task.title;
+        document.getElementById('dueDate').value = task.dueDate;
+        document.getElementById('priority').value = task.priority ?? '';
+        document.getElementById('backBtn').href = `task-detail.html?id=${taskId}`;
+      } catch (e) {
+        document.getElementById('errorMessage').textContent = 'タスクの取得に失敗しました';
+      }
+    }
+
+    async function updateTask() {
+      const title = document.getElementById('title').value;
+      const dueDate = document.getElementById('dueDate').value;
+      const priority = document.getElementById('priority').value;
+      const errorMessage = document.getElementById('errorMessage');
+      const successMessage = document.getElementById('successMessage');
+
+      errorMessage.textContent = '';
+      successMessage.textContent = '';
+
+      if (!title) {
+        errorMessage.textContent = 'タスク名は必須です';
+        return;
+      }
+      if (!dueDate) {
+        errorMessage.textContent = '期限は必須です';
+        return;
+      }
+
+      try {
+        await updateTaskById(taskId, { title, dueDate, priority: priority || null });
+        successMessage.textContent = '更新が完了しました';
+        setTimeout(() => {
+          window.location.href = `task-detail.html?id=${taskId}`;
+        }, 1000);
+      } catch (e) {
+        errorMessage.textContent = '更新に失敗しました';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('isLoggedIn');
+      sessionStorage.removeItem('loginId');
+      window.location.href = 'login.html';
+    }
+
+    loadTask();
+  </script>
+
+</body>
+</html>

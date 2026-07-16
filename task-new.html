@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>タスク登録 - YaruKoto</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>YaruKoto</h1>
+    <a href="#" onclick="logout()">ログアウト</a>
+  </header>
+
+  <div class="container">
+    <h2>タスク登録</h2>
+
+    <p id="errorMessage" class="error-message"></p>
+    <p id="successMessage" class="success-message"></p>
+
+    <div class="form-group">
+      <label for="title">タスク名 <span style="color:red">*</span></label>
+      <input type="text" id="title" placeholder="タスク名を入力">
+    </div>
+
+    <div class="form-group">
+      <label for="dueDate">期限 <span style="color:red">*</span></label>
+      <input type="date" id="dueDate">
+    </div>
+
+    <div class="form-group">
+      <label for="priority">優先度</label>
+      <select id="priority">
+        <option value="">未設定</option>
+        <option value="高">高</option>
+        <option value="中">中</option>
+        <option value="低">低</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <a href="tasks.html" class="btn btn-secondary">一覧へ戻る</a>
+      <button class="btn btn-primary" onclick="registerTask()">登録</button>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    checkAuth();
+
+    async function registerTask() {
+      const title = document.getElementById('title').value;
+      const dueDate = document.getElementById('dueDate').value;
+      const priority = document.getElementById('priority').value;
+      const errorMessage = document.getElementById('errorMessage');
+      const successMessage = document.getElementById('successMessage');
+
+      errorMessage.textContent = '';
+      successMessage.textContent = '';
+
+      if (!title) {
+        errorMessage.textContent = 'タスク名は必須です';
+        return;
+      }
+      if (!dueDate) {
+        errorMessage.textContent = '期限は必須です';
+        return;
+      }
+
+      try {
+        await createTask({ title, dueDate, priority: priority || null });
+        successMessage.textContent = '登録が完了しました';
+        setTimeout(() => {
+          window.location.href = 'tasks.html';
+        }, 1000);
+      } catch (e) {
+        errorMessage.textContent = '登録に失敗しました';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('isLoggedIn');
+      sessionStorage.removeItem('loginId');
+      window.location.href = 'login.html';
+    }
+  </script>
+
+</body>
+</html>

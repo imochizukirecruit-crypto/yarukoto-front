@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ログイン - YaruKoto</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>YaruKoto</h2>
+
+    <div class="form-group">
+      <label for="loginId">ログインID</label>
+      <input type="text" id="loginId" placeholder="ログインIDを入力">
+    </div>
+
+    <div class="form-group">
+      <label for="password">パスワード</label>
+      <input type="password" id="password" placeholder="パスワードを入力">
+    </div>
+
+    <p id="errorMessage" class="error-message"></p>
+
+    <button class="btn btn-primary" style="width:100%" onclick="login()">ログイン</button>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    async function login() {
+      const loginId = document.getElementById('loginId').value;
+      const password = document.getElementById('password').value;
+      const errorMessage = document.getElementById('errorMessage');
+
+      if (!loginId || !password) {
+        errorMessage.textContent = 'ログインIDとパスワードを入力してください';
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:8080/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ loginId, password })
+        });
+
+        if (response.ok) {
+          sessionStorage.setItem('isLoggedIn', 'true');
+          sessionStorage.setItem('loginId', loginId);
+          window.location.href = 'top.html';
+        } else {
+          errorMessage.textContent = 'ログインIDまたはパスワードが正しくありません';
+        }
+      } catch (e) {
+        errorMessage.textContent = 'サーバーに接続できませんでした';
+      }
+    }
+  </script>
+
+</body>
+</html>
